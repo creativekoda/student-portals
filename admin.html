@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Records — Koladaisi University Admin</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="loadingScreen" class="loading-screen">Checking access...</div>
+
+<div id="deniedScreen" class="access-denied" style="display:none;">
+  <div class="crest"><span class="mark">KDU</span> Koladaisi University</div>
+  <h1>Access Restricted</h1>
+  <p>This account isn't authorized to view student records. If you believe this is a mistake, ask an existing administrator to add your account to the <code>admins</code> collection in Firestore.</p>
+  <a href="login.html" class="btn btn-outline" id="backToLogin">Back to Sign In</a>
+</div>
+
+<div id="adminContent" class="wrap admin-shell" style="display:none;">
+  <header class="dash-header">
+    <div class="crest">
+      <span class="mark">KDU</span>
+      Koladaisi University — Records
+    </div>
+    <button id="logoutBtn" class="btn btn-ghost">Sign Out</button>
+  </header>
+
+  <div class="admin-toolbar">
+    <div>
+      <h1>Student Records</h1>
+      <div class="admin-count" id="studentCount">Loading...</div>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search by name, ID, email, or department...">
+    </div>
+  </div>
+
+  <div class="admin-grid">
+    <div class="student-list" id="studentList"></div>
+
+    <div class="panel" id="detailPanel">
+      <h2>Student Detail</h2>
+      <div class="empty-state" id="detailEmpty">Select a student from the list to view their full record.</div>
+      <div id="detailBody" style="display:none;">
+        <div style="display:flex; gap:20px; align-items:center; margin-bottom:24px;">
+          <img id="detailPhoto" class="id-photo" src="" alt="" style="width:76px;height:76px;">
+          <div id="detailPhotoFallback" class="id-photo" style="width:76px;height:76px; display:none; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:22px; color:#e0c383;"></div>
+          <div>
+            <div style="font-family:'Playfair Display',serif; font-size:22px;" id="dtName">—</div>
+            <div style="font-size:13px; color:rgba(250,246,238,0.55); margin-top:4px;" id="dtDeptLevel">—</div>
+          </div>
+        </div>
+        <div class="detail-row"><span class="k">Student ID</span><span class="v" id="dtId">—</span></div>
+        <div class="detail-row"><span class="k">Email Address</span><span class="v" id="dtEmail">—</span></div>
+        <div class="detail-row"><span class="k">Phone Number</span><span class="v" id="dtPhone">—</span></div>
+        <div class="detail-row"><span class="k">Date of Birth</span><span class="v" id="dtDob">—</span></div>
+        <div class="detail-row"><span class="k">Home Address</span><span class="v" id="dtAddress">—</span></div>
+        <div class="detail-row"><span class="k">Department</span><span class="v" id="dtDept">—</span></div>
+        <div class="detail-row"><span class="k">Level</span><span class="v" id="dtLevel">—</span></div>
+        <div class="detail-row"><span class="k">Registered</span><span class="v" id="dtJoined">—</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

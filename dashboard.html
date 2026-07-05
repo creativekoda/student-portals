@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Koladaisi University</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loadingScreen" class="loading-screen">Preparing your dashboard...</div>
+
+<div id="dashContent" class="wrap dash-shell" style="display:none;">
+  <header class="dash-header">
+    <div class="crest">
+      <span class="mark">KDU</span>
+      Koladaisi University
+    </div>
+    <button id="logoutBtn" class="btn btn-ghost">Sign Out</button>
+  </header>
+
+  <div class="welcome-line">Good to see you,</div>
+  <h1 class="welcome-name" id="welcomeName">Student</h1>
+
+  <div class="dash-grid">
+
+    <div class="id-card">
+      <div class="id-card-top">
+        <div>
+          <div class="id-card-brand">Koladaisi University</div>
+          <div class="id-card-tag">Student Identification</div>
+        </div>
+        <img id="profilePhoto" class="id-photo" src="" alt="Profile photo">
+        <div id="photoFallback" class="id-photo" style="display:none; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:22px; color:#e0c383;"></div>
+      </div>
+      <div class="id-card-name" id="dName">—</div>
+      <div class="id-card-role"><span id="dDept">—</span> · <span id="dLevel">—</span></div>
+      <div class="id-card-grid">
+        <div class="id-field">
+          <div class="label">Student ID</div>
+          <div class="value" id="dId">—</div>
+        </div>
+        <div class="id-field">
+          <div class="label">Status</div>
+          <div class="value">Active</div>
+        </div>
+      </div>
+      <div class="id-card-foot">
+        <span>MEMBER SINCE <span id="dJoined">—</span></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Personal Information</h2>
+      <div class="detail-row"><span class="k">Full Name</span><span class="v" id="dName2">—</span></div>
+      <div class="detail-row"><span class="k">Email Address</span><span class="v" id="dEmail">—</span></div>
+      <div class="detail-row"><span class="k">Phone Number</span><span class="v" id="dPhone">—</span></div>
+      <div class="detail-row"><span class="k">Date of Birth</span><span class="v" id="dDob">—</span></div>
+      <div class="detail-row"><span class="k">Home Address</span><span class="v" id="dAddress">—</span></div>
+      <div class="detail-row"><span class="k">Department</span><span class="v" id="dDept2">—</span></div>
+      <div class="detail-row"><span class="k">Year / Level</span><span class="v" id="dLevel2">—</span></div>
+      <div class="detail-row"><span class="k">Registered</span><span class="v" id="dJoined2">—</span></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
